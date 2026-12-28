@@ -17,15 +17,15 @@ output "private_key_id" {
   value = try(tls_private_key.vss[0].id, "")
 }
 output "private_key_openssh" {
-  value = try(trimspace(tls_private_key.vss[0].private_key_openssh), "")
-  sensitive   = true
+  value     = try(trimspace(tls_private_key.vss[0].private_key_openssh), "")
+  sensitive = true
 }
 output "private_key_pub_openssh" {
   value = try(trimspace(tls_private_key.vss[0].public_key_openssh), "")
 }
 output "private_key_pem" {
-  value = try(trimspace(tls_private_key.vss[0].private_key_pem), "")
-  sensitive   = true
+  value     = try(trimspace(tls_private_key.vss[0].private_key_pem), "")
+  sensitive = true
 }
 output "private_key_pub_pem" {
   value = try(trimspace(tls_private_key.vss[0].public_key_pem), "")

@@ -21,8 +21,8 @@ variable "private_key_algorithm" {
   default     = "RSA"
 
   validation {
-    condition           = contains(["RSA", "ED25519"], var.private_key_algorithm)
-    error_message       = "Expected values: RSA, ED25519."
+    condition     = contains(["RSA", "ED25519"], var.private_key_algorithm)
+    error_message = "Expected values: RSA, ED25519."
   }
 }
 
@@ -32,7 +32,7 @@ variable "private_key_bits" {
   default     = 4096
 
   validation {
-    condition           = contains([512, 1024, 2048, 4096], var.private_key_bits)
-    error_message       = "Expected values: 512, 1024, 2048, 4096."
+    condition     = contains([512, 1024, 2048, 4096], var.private_key_bits)
+    error_message = "Expected values: 512, 1024, 2048, 4096."
   }
 }
