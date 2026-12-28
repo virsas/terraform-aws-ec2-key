@@ -17,13 +17,13 @@ A Terraform module for managing [Amazon EC2 key pairs](https://docs.aws.amazon.c
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 5.8, < 7.0 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 6.0, < 7.0 |
 
 ## Providers
 
 | Name | Version | Notes |
 |------|---------|-------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 5.8, < 7.0 | Creates the EC2 key pair. |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 6.0, < 7.0 | Creates the EC2 key pair. |
 | <a name="provider_tls"></a> [tls](#provider\_tls) | n/a | Generates the private key when `generate_key` is `true`. |
 
 > [!NOTE]
@@ -39,7 +39,7 @@ Register a public key you already have with EC2:
 
 ```hcl
 module "ec2_key" {
-  source = "git::https://github.com/virsas/terraform-aws-ec2-key.git?ref=v2.0"
+  source = "git::https://github.com/virsas/terraform-aws-ec2-key.git?ref=v3.0"
 
   name = "vss-application"
   key  = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQ... stefan@example.com"
@@ -52,7 +52,7 @@ Let the module generate a 4096 bit RSA key pair and register the public half. Th
 
 ```hcl
 module "ec2_key_generated" {
-  source = "git::https://github.com/virsas/terraform-aws-ec2-key.git?ref=v2.0"
+  source = "git::https://github.com/virsas/terraform-aws-ec2-key.git?ref=v3.0"
 
   name                  = "vss-application-generated"
   generate_key          = true
@@ -72,7 +72,7 @@ Generate an ED25519 key pair instead. The `private_key_bits` variable is only us
 
 ```hcl
 module "ec2_key_ed25519" {
-  source = "git::https://github.com/virsas/terraform-aws-ec2-key.git?ref=v2.0"
+  source = "git::https://github.com/virsas/terraform-aws-ec2-key.git?ref=v3.0"
 
   name                  = "vss-application-ed25519"
   generate_key          = true
